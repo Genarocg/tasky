@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tasky — mis tareas</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; }
+  form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  input[type="text"] { flex: 1; padding: .5rem; }
+  button { padding: .5rem .75rem; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid #ddd; }
+  li.done span { text-decoration: line-through; color: #888; }
+  li span { flex: 1; }
+</style>
+</head>
+<body>
+<h1>tasky — mis tareas</h1>
+<form id="form">
+  <input id="title" type="text" placeholder="Nueva tarea..." required>
+  <button type="submit">Agregar</button>
+</form>
+<ul id="list"></ul>
+<script>
+  const list = document.getElementById("list");
+  const form = document.getElementById("form");
+  const titleInput = document.getElementById("title");
+
+  async function loadTasks() {
+    const res = await fetch("/api/tasks");
+    const tasks = await res.json();
+    list.innerHTML = "";
+    for (const task of tasks) {
+      const li = document.createElement("li");
+      if (task.status === "done") li.className = "done";
+      const span = document.createElement("span");
+      span.textContent = "#" + task.id + " " + task.title;
+      li.appendChild(span);
+      if (task.status !== "done") {
+        const doneBtn = document.createElement("button");
+        doneBtn.textContent = "Hecha";
+        doneBtn.onclick = async () => {
+          await fetch("/api/tasks/" + task.id + "/done", { method: "POST" });
+          loadTasks();
+        };
+        li.appendChild(doneBtn);
+      }
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Borrar";
+      delBtn.onclick = async () => {
+        await fetch("/api/tasks/" + task.id, { method: "DELETE" });
+        loadTasks();
+      };
+      li.appendChild(delBtn);
+      list.appendChild(li);
+    }
+  }
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const title = titleInput.value.trim();
+    if (!title) return;
+    await fetch("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title }),
+    });
+    titleInput.value = "";
+    loadTasks();
+  };
+
+  loadTasks();
+</script>
+</body>
+</html>
