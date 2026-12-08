@@ -11,7 +11,7 @@ workflows de GitHub Actions se crean ejercicio a ejercicio.
 
 ## Requisitos
 
-- Node.js 18 o superior (Genaro usa Node v24.21.0 con nvm)
+- Node.js 18 o superior
 - npm
 
 ## Instalación
