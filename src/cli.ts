@@ -1,6 +1,17 @@
 #!/usr/bin/env node
 import { addTask, completeTask, deleteTask, listTasks } from "./tasks.js";
 
+function countTasks(): { total: number; pending: number; done: number } {
+  const tasks = listTasks();
+  let pending = 0;
+  let done = 0;
+  for (const task of tasks) {
+    if (task.status === "pending") pending++;
+    else done++;
+  }
+  return { total: tasks.length, pending, done };
+}
+
 function printHelp(): void {
   console.log(`tasky - gestor de tareas en TypeScript
 Uso:
@@ -8,6 +19,7 @@ Uso:
   tasky list            Lista todas las tareas
   tasky done <id>       Marca una tarea como hecha
   tasky delete <id>     Elimina una tarea
+  tasky count            Cuenta las tareas por estado
   tasky help            Muestra esta ayuda`);
 }
 
@@ -66,6 +78,12 @@ function main(): void {
         process.exit(1);
       }
       console.log(`Tarea #${id} eliminada`);
+      break;
+    }
+
+    case "count": {
+      const counts = countTasks();
+      console.log(`Total: ${counts.total} | Pendientes: ${counts.pending} | Hechas: ${counts.done}`);
       break;
     }
 

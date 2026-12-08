@@ -1,1 +1,20 @@
-[{"createdAt":"2026-12-07T00:00:00.000Z","id":1,"status":"done","title":"Instalar Ollama y Claude Code"},{"createdAt":"2026-12-07T00:00:00.000Z","id":2,"status":"pending","title":"Crear mi primer Skill"},{"createdAt":"2026-12-07T00:00:00.000Z","id":3,"status":"pending","title":"Terminar Claude Code 101"}]
+[
+  {
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "id": 1,
+    "status": "done",
+    "title": "Instalar Ollama y Claude Code"
+  },
+  {
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "id": 2,
+    "status": "pending",
+    "title": "Crear mi primer Skill"
+  },
+  {
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "id": 3,
+    "status": "pending",
+    "title": "Terminar Claude Code 101"
+  }
+]
