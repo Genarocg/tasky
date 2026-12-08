@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { addTask, completeTask, deleteTask, listTasks } from "../src/tasks.js";
+import { addTask, completeTask, deleteTask, editTask, listTasks } from "../src/tasks.js";
 
 describe("tasks", () => {
   beforeEach(() => {
@@ -37,5 +37,18 @@ describe("tasks", () => {
 
   it("devuelve undefined al completar una tarea inexistente", () => {
     assert.equal(completeTask(999), undefined);
+  });
+
+  it("edita el titulo de una tarea existente", () => {
+    const task = addTask("Tarea original");
+    const edited = editTask(task.id, "Nuevo título actualizado");
+    assert.ok(edited);
+    assert.equal(edited.id, task.id);
+    assert.equal(edited.title, "Nuevo título actualizado");
+  });
+
+  it("devuelve undefined al editar una tarea inexistente", () => {
+    const result = editTask(999, "nuevo titulo");
+    assert.equal(result, undefined);
   });
 });

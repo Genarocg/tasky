@@ -44,3 +44,14 @@ export function deleteTask(id: number): boolean {
   saveTasks(kept);
   return true;
 }
+
+export function editTask(id: number, newTitle: string): Task | undefined {
+  const tasks = loadTasks();
+  const task = tasks.find((t) => t.id === id);
+  if (!task) {
+    return undefined;
+  }
+  task.title = newTitle.trim();
+  saveTasks(tasks);
+  return task;
+}

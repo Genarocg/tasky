@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { addTask, completeTask, deleteTask, listTasks } from "./tasks.js";
+import { addTask, completeTask, deleteTask, editTask, listTasks } from "./tasks.js";
 
 function countTasks(): { total: number; pending: number; done: number } {
   const tasks = listTasks();
@@ -19,6 +19,7 @@ Uso:
   tasky list            Lista todas las tareas
   tasky done <id>       Marca una tarea como hecha
   tasky delete <id>     Elimina una tarea
+  tasky edit <id> "nuevo título"  Edita el titulo de una tarea
   tasky count            Cuenta las tareas por estado
   tasky help            Muestra esta ayuda`);
 }
@@ -78,6 +79,26 @@ function main(): void {
         process.exit(1);
       }
       console.log(`Tarea #${id} eliminada`);
+      break;
+    }
+
+    case "edit": {
+      const id = Number(args[0]);
+      if (!Number.isInteger(id)) {
+        console.error("Falta un id valido. Uso: tasky edit <id> \"nuevo título\"");
+        process.exit(1);
+      }
+      const newTitle = args.slice(1).join(" ").trim();
+      if (!newTitle) {
+        console.error('Falta el titulo. Uso: tasky edit <id> "nuevo título"');
+        process.exit(1);
+      }
+      const task = editTask(id, newTitle);
+      if (!task) {
+        console.error(`No existe la tarea #${id}`);
+        process.exit(1);
+      }
+      console.log(`Tarea #${task.id} editada: ${task.title}`);
       break;
     }
 
